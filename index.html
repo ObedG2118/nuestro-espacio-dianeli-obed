@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro espacio especial</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div id="contenedor-tulipanes"></div>
+
+    <header>
+        <button id="btn-menu" class="boton-menu">☰ Menú</button>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+        <button id="btn-cerrar" class="boton-cerrar">×</button>
+        <h2>Nuestra historia</h2>
+        <ul>
+            <li><a href="#alegria">Alegría</a></li>
+            <li><a href="#nostalgia">Nostalgia</a></li>
+            <li><a href="#retos">Nuestros retos</a></li>
+            <li><a href="#amor">Amor</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenido-principal">
+        <h1>Bienvenida a nuestro rincón</h1>
+        <p>Un espacio creado solo para nosotros, para recordar y volver a vivir cada instante.</p>
+        
+        <div class="contenedor-imagen">
+            <img src="imagenes/portada.jpeg" alt="Nuestra foto favorita">
+            <p class="descripcion-imagen">Nuestra aventura comenzó sin darnos cuenta y sin imaginar lo que estaría por venir...</p>
+        </div>
+
+        <div class="tarjeta-aniversario">
+            <div id="cuenta-regresiva">
+                <p>Calculando el tiempo para nuestro día especial...</p>
+            </div>
+            <div id="mensaje-aniversario" class="oculto">
+                <h2 class="texto-resaltado">¡Feliz 1er Aniversario! 🌷</h2>
+                <p>Ya es un año de ser novios, y es solo el comienzo de nuestra historia.</p>
+            </div>
+        </div>
+
+        <section class="contenedor-cartas">
+            
+            <div id="alegria" class="carta" onclick="voltearCarta(this)">
+                <div class="carta-interior">
+                    <div class="carta-frente">
+                        <span class="icono-emocion">✨</span>
+                        <h3>Alegría</h3>
+                        <p>Toca para ver nuestro momento más feliz...</p>
+                    </div>
+                    <div class="carta-atras">
+                        <img src="imagenes/alegria.jpeg" alt="Momento feliz" class="imagen-carta">
+                        <p class="texto-carta">Ese día estoy seguro que para ambos fue uno de los momentos más felices y significativos, se nota en nuestras sonrisas, nuestro ojitos que ese día estaban brillando y el nerviosismo de lo que sucedió en ese momento. Es el primer SI, en proceso de los siguientes mi amor.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="nostalgia" class="carta" onclick="voltearCarta(this)">
+                <div class="carta-interior">
+                    <div class="carta-frente">
+                        <span class="icono-emocion">🌙</span>
+                        <h3>Nostalgia</h3>
+                        <p>La distancia a veces pesa, pero...</p>
+                    </div>
+                    <div class="carta-atras">
+                        <img src="imagenes/nostalgia.jpeg" alt="Nuestra distancia" class="imagen-carta">
+                        <p class="texto-carta">Cuando todo comenzó uno de nuestros mayores temores o dudas de si funcionaría fué la distancia, hoy en día quizas si es un detalle (porque nos hace extrañarnos tanto), pero sabemos que es temporal. Solo recuerda que... la distancia solo me hace amarte aún mucho más.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="retos" class="carta" onclick="voltearCarta(this)">
+                <div class="carta-interior">
+                    <div class="carta-frente">
+                        <span class="icono-emocion">🌧️</span>
+                        <h3>Retos</h3>
+                        <p>Los días difíciles que hemos enfrentado...</p>
+                    </div>
+                    <div class="carta-atras">
+                        <img src="imagenes/retos.jpeg" alt="Superando retos" class="imagen-carta">
+                        <p class="texto-carta"><strong>El lado positivo:</strong> No somos exentos de no tener problemas, disgustos o enojarnos, pero cuando eso sucede se que el amor de Dios en nuestra relación es lo que nos ayuda a vencer y seguir adelante.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="amor" class="carta" onclick="voltearCarta(this)">
+                <div class="carta-interior">
+                    <div class="carta-frente">
+                        <span class="icono-emocion">❤️</span>
+                        <h3>Amor</h3>
+                        <p>Lo que eres para mí...</p>
+                    </div>
+                    <div class="carta-atras">
+                        <img src="imagenes/amor.jpeg" alt="Te amo" class="imagen-carta">
+                        <p class="texto-carta">Tú le das el significado a esa palabra, desde el día uno cautivaste mi corazón y hoy en día te sigo amando con aún más intensidad. Gracias por ser el amor de mi vida, gracias por absolutamente todo. TE AMO Y TE AMARÉ SIEMPRE ❤️</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <div style="margin-top: 40px; margin-bottom: 30px;">
+            <a href="frases.html" class="boton-especial">
+                ✨ Abrir el baúl de las promesas ✨
+            </a>
+    <footer class="firma-creador">
+            <p>Pensado, diseñado y programado desde cero exclusivamente para <strong>Dianeli</strong><span class="corazon-firma">❤</span>.</p>
+            <p>Con todo el amor de tu ingeniero, <strong>Obed</strong>.</p>
+        </footer>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

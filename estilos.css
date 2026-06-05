@@ -1,0 +1,415 @@
+/* Configuraciones base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Para que la navegación del menú sea suave */
+}
+
+body {
+    background-color: #fdfbf7;
+    color: #333;
+}
+
+/* Header y Menú */
+.boton-menu {
+    font-size: 24px;
+    background: none;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    color: #5a4a42;
+    position: relative;
+    z-index: 500;
+}
+
+.sidebar {
+    height: 100vh;
+    width: 250px;
+    background-color: #5a4a42;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    transition: 0.3s;
+    padding-top: 60px;
+    z-index: 1000;
+}
+
+.sidebar.activo {
+    left: 0; 
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0 20px;
+}
+
+.sidebar ul li {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar ul li a:hover {
+    color: #82c4aa; /* Verde menta al pasar el dedo/mouse */
+    transition: 0.3s;
+}
+
+.boton-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Contenido Principal */
+.contenido-principal {
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.contenido-principal h1 {
+    margin-bottom: 10px;
+    color: #b87b7b;
+}
+
+.contenedor-imagen {
+    margin-top: 30px;
+}
+
+.contenedor-imagen img {
+max-width: 100%;
+    max-height: 60vh; /* NUEVO: Limita la altura al 60% de la pantalla */
+    object-fit: contain; /* NUEVO: Evita que la foto se deforme o recorte */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.descripcion-imagen {
+    margin-top: 15px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Aniversario */
+.tarjeta-aniversario {
+    background-color: white;
+    padding: 20px;
+    margin: 30px auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(184, 123, 123, 0.2);
+    max-width: 90%;
+}
+
+.texto-resaltado {
+    color: #b87b7b;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Tulipanes */
+#contenedor-tulipanes {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.tulipan {
+    position: absolute;
+    top: -50px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to { transform: translateY(110vh) rotate(45deg); }
+}
+
+/* Tarjetas Giratorias 3D */
+.contenedor-cartas {
+    display: block;
+    margin: 40px auto;
+    max-width: 600px;
+    padding: 10px;
+}
+
+.carta {
+    background-color: transparent;
+    width: 100%;
+    height: 280px;
+    perspective: 1000px;
+    margin-bottom: 25px;
+    cursor: pointer;
+}
+
+.carta-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 15px;
+}
+
+.carta.volteada .carta-interior {
+    transform: rotateY(180deg);
+}
+
+.carta-frente, .carta-atras {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    padding: 20px;
+    display: block;
+}
+
+.carta-frente {
+    background-color: #ffffff;
+    color: #333;
+    border: 2px dashed #82c4aa;
+    padding-top: 50px;
+}
+
+.icono-emocion {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.carta-frente h3 {
+    color: #b87b7b;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.carta-frente p {
+    font-size: 14px;
+    color: #888;
+    font-style: italic;
+}
+
+.carta-atras {
+    background-color: #fff9f9;
+    color: #333;
+    transform: rotateY(180deg);
+    border: 2px solid #b87b7b;
+    overflow: hidden;
+}
+
+.imagen-carta {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid #b87b7b;
+}
+
+.texto-carta {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #555;
+}
+
+/* --- BOTÓN ESPECIAL PARA IR A LAS FRASES --- */
+.boton-especial {
+    display: inline-block;
+    background-color: #82c4aa;
+    color: #2c2724;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(130, 196, 170, 0.4);
+    transition: transform 0.3s;
+}
+.boton-especial:hover {
+    transform: scale(1.05); /* Crece un poquito al tocarlo */
+}
+
+/* --- ESTILOS DE LA PÁGINA DE FRASES --- */
+.cuerpo-frases {
+    background-color: #2c2724; /* Un fondo oscuro para que resalten las notas */
+    color: #fdfbf7;
+    overflow-x: hidden; /* Evita que la página se pueda arrastrar hacia los lados */
+}
+
+.cabecera-frases {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.boton-volver {
+    color: #fdfbf7;
+    text-decoration: none;
+    font-size: 16px;
+    opacity: 0.8;
+    display: inline-block;
+    margin-bottom: 20px;
+    border-bottom: 1px solid white;
+}
+
+.titulo-frases {
+    color: #82c4aa;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitulo-frases {
+    font-style: italic;
+    color: #aaa;
+}
+
+/* --- EL MOTOR DEL BUCLE INFINITO --- */
+.contenedor-bucle {
+    width: 100vw;
+    overflow: hidden; /* Oculta lo que se sale de la pantalla */
+    padding: 40px 0;
+    margin-top: 20px;
+}
+
+.pista-bucle {
+    display: flex;
+    width: max-content;
+    /* Aquí llamamos a la animación. Tarda 40s en dar una vuelta completa */
+    animation: mover-cinta 40s linear infinite; 
+}
+
+/* LA MAGIA: Si ella pone el dedo o el mouse sobre la pista, el tiempo se detiene */
+.pista-bucle {
+    display: flex;
+    width: max-content;
+    /* Hemos aumentado a 65s para compensar que ahora hay más tarjetas */
+    animation: mover-cinta 80s linear infinite; 
+}
+
+.grupo-polaroids {
+    display: flex;
+    gap: 30px; /* Espacio entre cada nota */
+    padding-right: 30px;
+}
+
+/* --- DISEÑO DE LAS NOTITAS TIPO POLAROID --- */
+.polaroid {
+    background-color: white;
+    padding: 15px;
+    padding-bottom: 25px;
+    width: 280px;
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    color: #333;
+    /* Rotación ligera aleatoria simulando que están colgadas */
+    transform: rotate(-2deg);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+/* Al tocar una nota, esta se endereza y resalta */
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.05) translateY(-10px);
+    box-shadow: 0 15px 30px rgba(232, 165, 165, 0.4);
+    z-index: 10;
+}
+
+/* Hacemos que algunas notas roten hacia el otro lado para más realismo */
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Recorta la imagen perfecto sin deformar */
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+}
+
+.cita {
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    font-family: 'Georgia', serif; /* Una fuente más de "máquina de escribir" */
+}
+
+.firma {
+    text-align: right;
+    font-size: 14px;
+    color: #82c4aa;
+    font-weight: bold;
+}
+
+/* --- LA ANIMACIÓN CSS (El Desplazamiento) --- */
+@keyframes mover-cinta {
+    0% {
+        transform: translateX(0); /* Empieza en 0 */
+    }
+    100% {
+        transform: translateX(-50%); /* Se desplaza exactamente la mitad (un grupo entero) */
+    }
+}
+
+/* --- ESTILOS DE LA FIRMA DE AUTOR (JOSBED) --- */
+.firma-creador {
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 60px;
+    background-color: rgba(130, 196, 170, 0.15); /* Fondo menta muy transparente */
+    border-top: 2px solid #82c4aa; /* Línea verde menta superior */
+    color: #5a4a42;
+    font-size: 15px;
+    border-radius: 15px 15px 0 0;
+}
+
+.firma-creador p {
+    margin: 5px 0;
+}
+
+.firma-creador strong {
+    color: #82c4aa; /* Nombres en verde menta */
+    font-size: 17px;
+}
+
+.corazon-firma {
+    color: #e8a5a5;
+    font-size: 18px;
+    animation: latido 1.5s infinite; /* Un pequeño latido de código */
+    display: inline-block;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
